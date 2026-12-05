@@ -8,12 +8,13 @@ from PyQt6.QtWidgets import (
     QStyle, QStyleOption, QMenu, QInputDialog, QMessageBox,
 )
 from PyQt6.QtCore import Qt, QSize, QTimer, QRunnable, QObject, pyqtSignal, QThreadPool, QEvent
-from PyQt6.QtGui import QIcon, QPalette, QPixmap, QPainter, QColor, QBrush
+from PyQt6.QtGui import QIcon, QPalette, QPixmap, QPainter, QColor, QBrush, QFont, QFontInfo
 
 from data.favourites import FavouritesManager
 from data.listening_stats import ListeningStatsManager, format_duration
 from data.settings import Settings
 from ui import glyphs, strings
+from ui.omarchy_theme import is_omarchy
 
 _NO_LOGO_PATH = str(Path(__file__).parent.parent / "assets" / "icons" / "no_logo-256x256.png")
 _default_favicon: QPixmap | None = None
@@ -134,6 +135,12 @@ class _ElidedLabel(QLabel):
         super().resizeEvent(event)
         self._elide()
 
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        # A live text-size change (Omarchy) alters the width the text needs.
+        if event.type() == QEvent.Type.FontChange:
+            self._elide()
+
     def is_elided(self) -> bool:
         return self._is_elided
 
@@ -237,11 +244,13 @@ class StationRowWidget(QWidget):
         # base parts so the "X listened" tail can be refreshed in place (e.g.
         # after a reset) without rebuilding the whole row.
         self._meta_base = [country, first_tag, codec, f"{bitrate} kbps" if bitrate else "", votes_str]
+        self._listened = ""
         meta_label = _ElidedLabel("")
         meta_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         meta_label.setStyleSheet("color: palette(placeholder-text);")
         text_layout.addWidget(meta_label)
         self._meta_label = meta_label
+        self._apply_meta_font()
 
         # The labels are transparent to the mouse (clicks fall through to the row
         # to start playback), so hover tooltips must live on the row itself. Show
@@ -311,10 +320,34 @@ class StationRowWidget(QWidget):
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.customContextMenuRequested.connect(self._show_context_menu)
 
+    def _apply_meta_font(self):
+        # On Omarchy the details line is secondary text, at the shell's
+        # bodySmall (11/12 of body, so 11px at the default 12px). Derived from
+        # the row's font on every font change so a live `omarchy display text
+        # size` change still reaches it; a widget font with its own size would
+        # otherwise stop following the app's.
+        font = QFont(self.font())
+        if is_omarchy() and font.pixelSize() > 0:
+            font.setPixelSize(max(1, round(font.pixelSize() * 11 / 12)))
+        self._meta_label.setFont(font)
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() == QEvent.Type.FontChange and hasattr(self, "_meta_label"):
+            self._apply_meta_font()
+            self._update_meta_text()
+
     def set_listening_seconds(self, seconds: float):
-        listened = self.tr("{0} listened").format(format_duration(seconds)) if seconds else ""
-        parts = [p for p in self._meta_base + [listened] if p]
-        self._meta_label.setText("  ·  ".join(parts))
+        self._listened = self.tr("{0} listened").format(format_duration(seconds)) if seconds else ""
+        self._update_meta_text()
+
+    def _update_meta_text(self):
+        parts = [p for p in self._meta_base + [self._listened] if p]
+        # Spaces in a monospace font (Omarchy's UI font) are as wide as
+        # letters, so the airy double-spaced separator of proportional fonts
+        # would take a fifth of the line there.
+        fixed = QFontInfo(self._meta_label.font()).fixedPitch()
+        self._meta_label.setText((" · " if fixed else "  ·  ").join(parts))
         # The meta content changed; refresh the tooltip even if the elided/not
         # state didn't flip (elision_changed wouldn't fire in that case).
         self._update_overflow_tooltip()

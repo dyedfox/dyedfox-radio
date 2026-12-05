@@ -3,7 +3,7 @@ import tomllib
 from pathlib import Path
 
 from PyQt6.QtCore import QFileSystemWatcher, QObject, QSize, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QColor, QIcon, QPainter, QPalette, QPixmap
+from PyQt6.QtGui import QColor, QFont, QIcon, QPainter, QPalette, QPixmap
 from PyQt6.QtWidgets import QApplication, QProxyStyle, QStyle
 
 _STATE_DIR = Path.home() / ".local" / "state" / "omarchy" / "current"
@@ -21,6 +21,21 @@ _DEFAULTS = {
     "red": "#e0686c",
 }
 
+# Omarchy's text size (`omarchy display text size`) lives in the shell's
+# `[font] base-size`: the user's override first, then the active theme's.
+_USER_SHELL_DIR = Path.home() / ".config" / "omarchy"
+_USER_SHELL_FILE = _USER_SHELL_DIR / "shell.toml"
+_THEME_SHELL_FILE = _STATE_DIR / "theme" / "shell.toml"
+
+# The Omarchy shell's type scale (Commons/Style.qml), which its plugins and
+# Flea draw with too: body text is the shell's base-size itself, 12px by
+# default. Scaled with it from 0.75x up to 2x, like Folio, so every stop of
+# `omarchy display text size` (9-20px) fits.
+_DESIGN_PX = 12
+_SHELL_DEFAULT_PX = 12
+_MIN_TEXT_SCALE = 0.75
+_MAX_TEXT_SCALE = 2.0
+
 _RELOAD_DEBOUNCE_MS = 400
 
 
@@ -34,6 +49,33 @@ def _load_colors() -> dict | None:
             return tomllib.load(f)
     except (OSError, tomllib.TOMLDecodeError):
         return None
+
+
+def _shell_base_size() -> float | None:
+    for path in (_USER_SHELL_FILE, _THEME_SHELL_FILE):
+        try:
+            with open(path, "rb") as f:
+                value = tomllib.load(f).get("font", {}).get("base-size")
+        except (OSError, tomllib.TOMLDecodeError, AttributeError):
+            continue
+        if isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0:
+            return float(value)
+    return None
+
+
+def _ui_font() -> QFont:
+    """The UI font Omarchy's own apps use: the system monospace font (what
+    `omarchy font set` picks) at a size that follows the shell's text size.
+    The Qt platform theme's font (qtengine's Adwaita Sans 11) is ignored, as
+    Folio does, so the app matches the shell rather than generic Qt apps."""
+    base = _shell_base_size() or _SHELL_DEFAULT_PX
+    scale = min(max(base / _SHELL_DEFAULT_PX, _MIN_TEXT_SCALE), _MAX_TEXT_SCALE)
+    # The fontconfig alias, like glyphs.py and the Omarchy shell: fontconfig
+    # resolves it to the family `omarchy font set` chose.
+    font = QFont("monospace")
+    font.setStyleHint(QFont.StyleHint.Monospace)
+    font.setPixelSize(round(_DESIGN_PX * scale))
+    return font
 
 
 def _contrast_text(color: QColor) -> QColor:
@@ -119,8 +161,16 @@ class OmarchyThemeManager(QObject):
     def __init__(self, app: QApplication):
         super().__init__()
         self._app = app
-        self._watcher = QFileSystemWatcher([str(_STATE_DIR)])
+        self._watcher = QFileSystemWatcher()
         self._watcher.directoryChanged.connect(self._on_changed)
+        self._watcher.fileChanged.connect(self._on_changed)
+        self._arm_watches()
+        # The platform theme (qtengine) sets the application font itself when
+        # windows first show and whenever its config or the theme changes,
+        # replacing ours with its own (Adwaita Sans 11). Put ours back each
+        # time, as Folio does; the comparison in _apply_font ends the loop.
+        self._font: QFont | None = None
+        app.fontChanged.connect(self._on_app_font_changed)
         self._reload_timer = QTimer()
         self._reload_timer.setSingleShot(True)
         self._reload_timer.timeout.connect(self._reload)
@@ -128,12 +178,21 @@ class OmarchyThemeManager(QObject):
 
     def _on_changed(self, _path: str):
         self._reload_timer.start(_RELOAD_DEBOUNCE_MS)
-        # The watch can be dropped by some filesystems/tools when the watched
-        # directory's contents are replaced; re-arm defensively.
-        if str(_STATE_DIR) not in self._watcher.directories():
-            self._watcher.addPath(str(_STATE_DIR))
+        self._arm_watches()
+
+    def _arm_watches(self):
+        # A watch is dropped when its file or directory is replaced (theme
+        # switches swap symlinks, editors save via rename), and the user's
+        # shell.toml may not exist yet; re-arm on every change.
+        # `omarchy display text size` rewrites shell.toml in place (file
+        # watch) or creates it (directory watch).
+        watched = set(self._watcher.directories()) | set(self._watcher.files())
+        for path in (_STATE_DIR, _USER_SHELL_DIR, _USER_SHELL_FILE):
+            if str(path) not in watched and path.exists():
+                self._watcher.addPath(str(path))
 
     def _reload(self):
+        self._apply_font()
         colors = _load_colors()
         if colors is None:
             return
@@ -143,6 +202,19 @@ class OmarchyThemeManager(QObject):
         self._app.setStyleSheet(_scrollbar_qss(palette))
         self._refresh_stylesheets()
         self.theme_changed.emit()
+
+    def _on_app_font_changed(self, font: QFont):
+        if self._font is not None and font != self._font:
+            # Deferred: setting the font from inside its change notification
+            # would be overwritten by whatever the platform theme does next.
+            QTimer.singleShot(0, self._apply_font)
+
+    def _apply_font(self):
+        font = self._font = _ui_font()
+        if font != self._app.font():
+            # Widgets without a font of their own follow at once; ones that set
+            # only bold/size keep that and inherit the rest.
+            self._app.setFont(font)
 
     def _refresh_stylesheets(self):
         # Qt resolves `palette(...)` refs inside a widget's own setStyleSheet()
