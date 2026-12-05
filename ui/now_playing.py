@@ -1,5 +1,5 @@
 from PyQt6.QtWidgets import QWidget, QHBoxLayout, QLabel, QSizePolicy
-from PyQt6.QtCore import Qt, QSize, pyqtSignal
+from PyQt6.QtCore import QEvent, Qt, QSize, pyqtSignal
 from PyQt6.QtGui import QPalette
 
 from ui import glyphs
@@ -20,6 +20,12 @@ class _ElidedLabel(QLabel):
     def resizeEvent(self, event):
         super().resizeEvent(event)
         self._elide()
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        # A live text-size change (Omarchy) alters the width the text needs.
+        if event.type() == QEvent.Type.FontChange:
+            self._elide()
 
     def _elide(self):
         w = self.width()

@@ -26,7 +26,11 @@ class AboutDialog(QDialog):
         name = QLabel("Dyedfox Radio")
         name.setAlignment(Qt.AlignmentFlag.AlignCenter)
         f = name.font()
-        f.setPointSize(f.pointSize() + 4)
+        # On Omarchy the app font is pixel-sized, so pointSize() is -1 there.
+        if f.pointSize() > 0:
+            f.setPointSize(f.pointSize() + 4)
+        else:
+            f.setPixelSize(f.pixelSize() + 5)  # ~4pt at 96 DPI
         f.setBold(True)
         name.setFont(f)
         layout.addWidget(name)
