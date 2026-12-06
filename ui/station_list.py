@@ -123,12 +123,21 @@ class _ElidedLabel(QLabel):
     def __init__(self, text="", parent=None):
         super().__init__(parent)
         self._full_text = text
+        self._parts: list[str] | None = None
         self._is_elided = False
         self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         super().setText(text)
 
     def setText(self, text: str):
+        self._parts = None
         self._full_text = text
+        self._elide()
+
+    def set_parts(self, parts: list[str]):
+        """Show parts joined by a dot. The separator is picked from the font
+        whenever the text is laid out, not once: the platform theme can hand a
+        new widget its own font for a moment before Omarchy's is applied."""
+        self._parts = parts
         self._elide()
 
     def resizeEvent(self, event):
@@ -145,6 +154,12 @@ class _ElidedLabel(QLabel):
         return self._is_elided
 
     def _elide(self):
+        if self._parts is not None:
+            # Spaces in a monospace font (Omarchy's UI font) are as wide as
+            # letters, so the airy double-spaced separator of proportional
+            # fonts would take a fifth of the line there.
+            fixed = QFontInfo(self.font()).fixedPitch()
+            self._full_text = (" · " if fixed else "  ·  ").join(self._parts)
         w = self.width()
         if w <= 0:
             super().setText(self._full_text)
@@ -342,12 +357,7 @@ class StationRowWidget(QWidget):
         self._update_meta_text()
 
     def _update_meta_text(self):
-        parts = [p for p in self._meta_base + [self._listened] if p]
-        # Spaces in a monospace font (Omarchy's UI font) are as wide as
-        # letters, so the airy double-spaced separator of proportional fonts
-        # would take a fifth of the line there.
-        fixed = QFontInfo(self._meta_label.font()).fixedPitch()
-        self._meta_label.setText((" · " if fixed else "  ·  ").join(parts))
+        self._meta_label.set_parts([p for p in self._meta_base + [self._listened] if p])
         # The meta content changed; refresh the tooltip even if the elided/not
         # state didn't flip (elision_changed wouldn't fire in that case).
         self._update_overflow_tooltip()
