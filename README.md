@@ -202,13 +202,15 @@ sudo chmod 755 /usr/bin/dyedfox-radio
 
 ## Localization
 
-The UI language follows your system locale automatically.
+The UI language follows your system locale automatically. Arabic, Hebrew, Persian and Urdu use a right-to-left layout.
 
 | Locale | Language | Translator | Status |
 |---|---|---|---|
 | `uk_UA` | Ukrainian | [dyedfox](https://github.com/dyedfox) | ✓ reviewed |
 | `nl_NL` | Dutch | [Heimen Stoffels (Vistaus)](https://github.com/Vistaus) | ✓ reviewed |
+| `ar_AE` | Arabic | machine-generated | ⚙ unreviewed |
 | `bg_BG` | Bulgarian | machine-generated | ⚙ unreviewed |
+| `bn_BD` | Bengali | machine-generated | ⚙ unreviewed |
 | `ca_ES` | Catalan | machine-generated | ⚙ unreviewed |
 | `cs_CZ` | Czech | machine-generated | ⚙ unreviewed |
 | `da_DK` | Danish | machine-generated | ⚙ unreviewed |
@@ -216,21 +218,43 @@ The UI language follows your system locale automatically.
 | `el_GR` | Greek | machine-generated | ⚙ unreviewed |
 | `es_ES` | Spanish | machine-generated | ⚙ unreviewed |
 | `et_EE` | Estonian | machine-generated | ⚙ unreviewed |
+| `fa_IR` | Persian | machine-generated | ⚙ unreviewed |
 | `fi_FI` | Finnish | machine-generated | ⚙ unreviewed |
+| `fil_PH` | Filipino | machine-generated | ⚙ unreviewed |
 | `fr_FR` | French | machine-generated | ⚙ unreviewed |
+| `ga_IE` | Irish | machine-generated | ⚙ unreviewed |
+| `he_IL` | Hebrew | machine-generated | ⚙ unreviewed |
+| `hi_IN` | Hindi | machine-generated | ⚙ unreviewed |
 | `hr_HR` | Croatian | machine-generated | ⚙ unreviewed |
 | `hu_HU` | Hungarian | machine-generated | ⚙ unreviewed |
+| `id_ID` | Indonesian | machine-generated | ⚙ unreviewed |
+| `is_IS` | Icelandic | machine-generated | ⚙ unreviewed |
 | `it_IT` | Italian | machine-generated | ⚙ unreviewed |
+| `ja_JP` | Japanese | machine-generated | ⚙ unreviewed |
+| `ko_KR` | Korean | machine-generated | ⚙ unreviewed |
 | `lt_LT` | Lithuanian | machine-generated | ⚙ unreviewed |
 | `lv_LV` | Latvian | machine-generated | ⚙ unreviewed |
+| `ms_MY` | Malay | machine-generated | ⚙ unreviewed |
 | `nb_NO` | Norwegian Bokmål | machine-generated | ⚙ unreviewed |
 | `pl_PL` | Polish | machine-generated | ⚙ unreviewed |
+| `pt_BR` | Portuguese (Brazil) | machine-generated | ⚙ unreviewed |
 | `pt_PT` | Portuguese | machine-generated | ⚙ unreviewed |
 | `ro_RO` | Romanian | machine-generated | ⚙ unreviewed |
+| `ru_RU` | Russian | machine-generated | ⚙ unreviewed |
+| `si_LK` | Sinhala | machine-generated | ⚙ unreviewed |
 | `sk_SK` | Slovak | machine-generated | ⚙ unreviewed |
 | `sl_SI` | Slovenian | machine-generated | ⚙ unreviewed |
 | `sr_RS` | Serbian (Cyrillic) | machine-generated | ⚙ unreviewed |
 | `sv_SE` | Swedish | machine-generated | ⚙ unreviewed |
+| `sw_TZ` | Swahili | machine-generated | ⚙ unreviewed |
+| `ta_LK` | Tamil | machine-generated | ⚙ unreviewed |
+| `th_TH` | Thai | machine-generated | ⚙ unreviewed |
+| `tr_TR` | Turkish | machine-generated | ⚙ unreviewed |
+| `ur_PK` | Urdu | machine-generated | ⚙ unreviewed |
+| `uz_UZ` | Uzbek | machine-generated | ⚙ unreviewed |
+| `vi_VN` | Vietnamese | machine-generated | ⚙ unreviewed |
+| `zh_CN` | Chinese (Simplified) | machine-generated | ⚙ unreviewed |
+| `zh_TW` | Chinese (Traditional) | machine-generated | ⚙ unreviewed |
 
 > **Note:** Locales marked ⚙ were machine-generated to give each language a starting
 > point and have **not** been reviewed by a native speaker. They may contain awkward

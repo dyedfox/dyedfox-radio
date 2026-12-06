@@ -81,6 +81,10 @@ def main():
     _locale = QLocale.system().name()  # e.g. "uk_UA"
     if _translator.load(f"dyedfox-radio_{_locale}", str(_translations_dir)):
         app.installTranslator(_translator)
+        # Mirror the UI for right-to-left languages (Arabic, Hebrew, Persian,
+        # Urdu). Only once a translation loaded: English text laid out right
+        # to left would read worse than not mirroring at all.
+        app.setLayoutDirection(QLocale(_locale).textDirection())
 
     if _try_raise_existing():
         sys.exit(0)

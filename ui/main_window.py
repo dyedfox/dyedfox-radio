@@ -141,6 +141,7 @@ class MainWindow(QMainWindow):
         root_layout.addWidget(self._content_splitter, 1)
 
         self._sidebar = self._build_sidebar()
+        self._fit_sidebar_min_width()
         self._content_splitter.addWidget(self._sidebar)
 
         main_area = QWidget()
@@ -1061,7 +1062,7 @@ class MainWindow(QMainWindow):
             w = int(self._settings["sidebar_width"])
         except (TypeError, ValueError):
             w = DEFAULTS["sidebar_width"]
-        w = max(_SIDEBAR_MIN_W, min(w, _SIDEBAR_MAX_W))
+        w = max(self._sidebar.minimumWidth(), min(w, _SIDEBAR_MAX_W))
         self._content_splitter.setSizes([w, max(1, self.width() - w)])
 
     def _save_sidebar_width(self):
@@ -1072,7 +1073,20 @@ class MainWindow(QMainWindow):
         super().resizeEvent(event)
         self._size_save_timer.start()
 
+    def _fit_sidebar_min_width(self):
+        # Keep every nav entry readable in any language: some translations
+        # (Tamil, Swahili, Catalan...) are wider than the default sidebar.
+        # User-made favourite labels don't count; they elide like any list.
+        widest = max(
+            btn.sizeHint().width() + (self._labels_toggle.width() if view == "favourites" else 0)
+            for view, btn in [*self._nav_btns.items(), ("settings", self._settings_btn), ("about", self._about_btn)]
+        )
+        needed = widest + 8  # the nav column's left and right margins
+        self._sidebar.setMinimumWidth(max(_SIDEBAR_MIN_W, min(needed, _SIDEBAR_MAX_W)))
+
     def changeEvent(self, event):
+        if event.type() == QEvent.Type.FontChange and hasattr(self, "_sidebar"):
+            self._fit_sidebar_min_width()
         if event.type() == QEvent.Type.PaletteChange:
             for btn in [
                 *self._nav_btns.values(),
