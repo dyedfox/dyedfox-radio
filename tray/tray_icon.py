@@ -2,6 +2,8 @@ from pathlib import Path
 from PyQt6.QtWidgets import QSystemTrayIcon, QMenu, QApplication
 from PyQt6.QtGui import QIcon
 
+from ui.clipboard import copy_text
+
 from ui.omarchy_theme import is_omarchy
 
 _ICON      = str(Path(__file__).parent.parent / "assets" / "icons" / "dyedfox-radio.png")
@@ -44,11 +46,31 @@ class SystemTrayIcon(QSystemTrayIcon):
         self._action_mute.setCheckable(True)
         self._action_mute.triggered.connect(self._toggle_mute)
         menu.addSeparator()
+        # Shorter than the info panel's "Copy station name" / "Copy song info":
+        # Omarchy's bar draws tray menus at a fixed width and elides longer labels.
+        self._action_copy_station = menu.addAction(self.tr("Copy station"))
+        self._action_copy_station.triggered.connect(lambda: self._copy(self._window.playing_station_name()))
+        self._action_copy_song = menu.addAction(self.tr("Copy song"))
+        self._action_copy_song.triggered.connect(lambda: self._copy(self._window.playing_song()))
+        menu.aboutToShow.connect(self._update_copy_actions)
+        self._update_copy_actions()
+        menu.addSeparator()
         menu.addAction(self.tr("Quit")).triggered.connect(QApplication.quit)
         self.setContextMenu(menu)
 
     def _set_playing(self, playing: bool):
         self._action_playstop.setText(self.tr("Stop") if playing else self.tr("Play"))
+        self._update_copy_actions()
+
+    def _update_copy_actions(self):
+        # Only what's on air now: after Stop the last song would be stale.
+        self._action_copy_station.setEnabled(bool(self._window.playing_station_name()))
+        self._action_copy_song.setEnabled(bool(self._window.playing_song()))
+
+    def _copy(self, text: str):
+        if text:
+            copy_text(text)
+            self._window.show_copied(text)
 
     def _toggle_playback(self):
         if self._backend.is_playing:
@@ -84,6 +106,7 @@ class SystemTrayIcon(QSystemTrayIcon):
             self._window.activateWindow()
 
     def update_status(self, station: str, song: str):
+        self._update_copy_actions()
         if song:
             self.setToolTip(f"Dyedfox Radio  —  {station}  —  {song}")
         else:

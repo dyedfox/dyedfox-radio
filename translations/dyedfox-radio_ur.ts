@@ -115,6 +115,11 @@ radio-browser.info کے ذریعے۔</translation>
         <source>Label name:</source>
         <translation>لیبل کا نام:</translation>
     </message>
+    <message>
+        <location filename="../ui/strings.py" line="29" />
+        <source>Copied</source>
+        <translation>کاپی ہو گیا</translation>
+    </message>
 </context><context>
     <name>ControlBar</name>
     <message>
@@ -145,191 +150,191 @@ radio-browser.info کے ذریعے۔</translation>
 </context><context>
     <name>InfoPanel</name>
     <message>
-        <location filename="../ui/info_panel.py" line="159" />
+        <location filename="../ui/info_panel.py" line="160" />
         <source>Click to enlarge (right-click the image to save)</source>
         <translation>بڑا کرنے کے لیے کلک کریں (محفوظ کرنے کے لیے تصویر پر دایاں کلک کریں)</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="182" />
+        <location filename="../ui/info_panel.py" line="183" />
         <source>Copy station name</source>
         <translation>اسٹیشن کا نام کاپی کریں</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="199" />
+        <location filename="../ui/info_panel.py" line="200" />
         <source>Open station website</source>
         <translation>اسٹیشن کی ویب سائٹ کھولیں</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="213" />
+        <location filename="../ui/info_panel.py" line="214" />
         <source>Open on radio-browser.info</source>
         <translation>radio-browser.info پر کھولیں</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="246" />
+        <location filename="../ui/info_panel.py" line="247" />
         <source>Copy song info</source>
         <translation>گانے کی معلومات کاپی کریں</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="377" />
+        <location filename="../ui/info_panel.py" line="378" />
         <source>Show station logo</source>
         <translation>اسٹیشن کا لوگو دکھائیں</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="382" />
+        <location filename="../ui/info_panel.py" line="383" />
         <source>Show album art</source>
         <translation>البم آرٹ دکھائیں</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="414" />
+        <location filename="../ui/info_panel.py" line="415" />
         <source>Listened: {0}</source>
         <translation>سنا گیا: {0}</translation>
     </message>
 </context><context>
     <name>MainWindow</name>
     <message>
-        <location filename="../ui/main_window.py" line="223" />
+        <location filename="../ui/main_window.py" line="224" />
         <source>LIBRARY</source>
         <translation>لائبریری</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="224" />
+        <location filename="../ui/main_window.py" line="225" />
         <source>All stations</source>
         <translation>تمام اسٹیشن</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="232" />
+        <location filename="../ui/main_window.py" line="233" />
         <source>Favourites</source>
         <translation>پسندیدہ</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="250" />
+        <location filename="../ui/main_window.py" line="251" />
         <source>Custom</source>
         <translation>حسب منشا</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="251" />
+        <location filename="../ui/main_window.py" line="252" />
         <source>History</source>
         <translation>تاریخچہ</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="254" />
+        <location filename="../ui/main_window.py" line="255" />
         <source>DISCOVER</source>
         <translation>دریافت کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="255" />
+        <location filename="../ui/main_window.py" line="256" />
         <source>New</source>
         <translation>نئے</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="256" />
+        <location filename="../ui/main_window.py" line="257" />
         <source>Random</source>
         <translation>بے ترتیب</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="257" />
+        <location filename="../ui/main_window.py" line="258" />
         <source>Trending</source>
         <translation>مقبول</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="258" />
+        <location filename="../ui/main_window.py" line="259" />
         <source>Now Listening</source>
         <translation>ابھی سنے جا رہے ہیں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="279" />
+        <location filename="../ui/main_window.py" line="280" />
         <source>Settings</source>
         <translation>ترتیبات</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="288" />
+        <location filename="../ui/main_window.py" line="289" />
         <source>About</source>
         <translation>تعارف</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="329" />
+        <location filename="../ui/main_window.py" line="330" />
         <source>Hide labels</source>
         <translation>لیبل چھپائیں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="329" />
+        <location filename="../ui/main_window.py" line="330" />
         <source>Show labels</source>
         <translation>لیبل دکھائیں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="548" />
-        <location filename="../ui/main_window.py" line="423" />
+        <location filename="../ui/main_window.py" line="563" />
+        <location filename="../ui/main_window.py" line="424" />
         <source>Could not load stations — check your connection</source>
         <translation>اسٹیشن لوڈ نہیں ہو سکے — اپنا کنکشن چیک کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="494" />
+        <location filename="../ui/main_window.py" line="509" />
         <source>Could not load favourites — check your connection</source>
         <translation>پسندیدہ لوڈ نہیں ہو سکے — اپنا کنکشن چیک کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="514" />
+        <location filename="../ui/main_window.py" line="529" />
         <source>Could not load history — check your connection</source>
         <translation>تاریخچہ لوڈ نہیں ہو سکا — اپنا کنکشن چیک کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="532" />
+        <location filename="../ui/main_window.py" line="547" />
         <source>Could not load new stations — check your connection</source>
         <translation>نئے اسٹیشن لوڈ نہیں ہو سکے — اپنا کنکشن چیک کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="564" />
+        <location filename="../ui/main_window.py" line="579" />
         <source>Could not load trending stations — check your connection</source>
         <translation>مقبول اسٹیشن لوڈ نہیں ہو سکے — اپنا کنکشن چیک کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="580" />
+        <location filename="../ui/main_window.py" line="595" />
         <source>Could not load now listening stations — check your connection</source>
         <translation>ابھی سنے جانے والے اسٹیشن لوڈ نہیں ہو سکے — اپنا کنکشن چیک کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="741" />
+        <location filename="../ui/main_window.py" line="758" />
         <source>Could not connect to {0}. The stream may be down or unavailable.</source>
         <translation>{0} سے رابطہ نہیں ہو سکا۔ ممکن ہے اسٹریم بند ہو یا دستیاب نہ ہو۔</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="928" />
+        <location filename="../ui/main_window.py" line="945" />
         <source>Rename label…</source>
         <translation>لیبل کا نام بدلیں…</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="929" />
+        <location filename="../ui/main_window.py" line="946" />
         <source>Delete label…</source>
         <translation>لیبل حذف کریں…</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="940" />
-        <location filename="../ui/main_window.py" line="933" />
+        <location filename="../ui/main_window.py" line="957" />
+        <location filename="../ui/main_window.py" line="950" />
         <source>Rename label</source>
         <translation>لیبل کا نام بدلیں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="941" />
+        <location filename="../ui/main_window.py" line="958" />
         <source>A label named “{0}” already exists. Merge “{1}” into it?</source>
         <translation>“{0}” نام کا لیبل پہلے سے موجود ہے۔ کیا “{1}” کو اس میں ضم کر دیا جائے؟</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="955" />
+        <location filename="../ui/main_window.py" line="972" />
         <source>Delete label</source>
         <translation>لیبل حذف کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="956" />
+        <location filename="../ui/main_window.py" line="973" />
         <source>Delete the label “{0}”? Its stations stay in your favourites.</source>
         <translation>لیبل “{0}” حذف کریں؟ اس کے اسٹیشن آپ کے پسندیدہ میں رہیں گے۔</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="1030" />
+        <location filename="../ui/main_window.py" line="1047" />
         <source>Delete station</source>
         <translation>اسٹیشن حذف کریں</translation>
     </message>
     <message>
-        <location filename="../ui/main_window.py" line="1031" />
+        <location filename="../ui/main_window.py" line="1048" />
         <source>Delete “{0}” from your custom stations?</source>
         <translation>“{0}” کو اپنے حسب منشا اسٹیشنوں سے حذف کریں؟</translation>
     </message>
@@ -534,211 +539,221 @@ Restart the app to apply changes.</source>
 </context><context>
     <name>StationListWidget</name>
     <message>
-        <location filename="../ui/station_list.py" line="529" />
+        <location filename="../ui/station_list.py" line="539" />
         <source>Search stations…</source>
         <translation>اسٹیشن تلاش کریں…</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="546" />
+        <location filename="../ui/station_list.py" line="556" />
         <source>Clear history</source>
         <translation>تاریخچہ صاف کریں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="547" />
+        <location filename="../ui/station_list.py" line="557" />
         <source>Remove all stations from history</source>
         <translation>تاریخچے سے تمام اسٹیشن ہٹائیں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="556" />
+        <location filename="../ui/station_list.py" line="566" />
         <source>+ Add station</source>
         <translation>+ اسٹیشن شامل کریں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="557" />
+        <location filename="../ui/station_list.py" line="567" />
         <source>Add a custom station</source>
         <translation>حسب منشا اسٹیشن شامل کریں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="578" />
+        <location filename="../ui/station_list.py" line="588" />
         <source>Country…</source>
         <translation>ملک…</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="582" />
+        <location filename="../ui/station_list.py" line="592" />
         <source>Genre / tag…</source>
         <translation>صنف / ٹیگ…</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="586" />
+        <location filename="../ui/station_list.py" line="596" />
         <source>Language…</source>
         <translation>زبان…</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="593" />
+        <location filename="../ui/station_list.py" line="603" />
         <source>Toggle sort direction</source>
         <translation>ترتیب کی سمت بدلیں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="613" />
+        <location filename="../ui/station_list.py" line="623" />
         <source>Result limit reached · narrow your search to see more</source>
         <translation>نتائج کی حد پوری ہو گئی · مزید دیکھنے کے لیے تلاش محدود کریں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="628" />
+        <location filename="../ui/station_list.py" line="638" />
         <source>This may be a temporary server-side issue.</source>
         <translation>یہ سرور کی طرف عارضی مسئلہ ہو سکتا ہے۔</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="634" />
+        <location filename="../ui/station_list.py" line="644" />
         <source>Retry</source>
         <translation>دوبارہ کوشش کریں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="830" />
-        <location filename="../ui/station_list.py" line="823" />
+        <location filename="../ui/station_list.py" line="840" />
+        <location filename="../ui/station_list.py" line="833" />
         <source>Name</source>
         <translation>نام</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="835" />
-        <location filename="../ui/station_list.py" line="824" />
+        <location filename="../ui/station_list.py" line="845" />
+        <location filename="../ui/station_list.py" line="834" />
         <source>Codec</source>
         <translation>کوڈیک</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="832" />
-        <location filename="../ui/station_list.py" line="825" />
+        <location filename="../ui/station_list.py" line="842" />
+        <location filename="../ui/station_list.py" line="835" />
         <source>Bitrate</source>
         <translation>بٹ ریٹ</translation>
     </message>
     <message>
+        <location filename="../ui/station_list.py" line="846" />
         <location filename="../ui/station_list.py" line="836" />
-        <location filename="../ui/station_list.py" line="826" />
         <source>Last listened</source>
         <translation>آخری بار سنا</translation>
     </message>
     <message>
+        <location filename="../ui/station_list.py" line="847" />
         <location filename="../ui/station_list.py" line="837" />
-        <location filename="../ui/station_list.py" line="827" />
         <source>Time listened</source>
         <translation>سننے کا وقت</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="831" />
+        <location filename="../ui/station_list.py" line="841" />
         <source>Country</source>
         <translation>ملک</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="833" />
+        <location filename="../ui/station_list.py" line="843" />
         <source>Votes</source>
         <translation>ووٹ</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="834" />
+        <location filename="../ui/station_list.py" line="844" />
         <source>Language</source>
         <translation>زبان</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="1065" />
+        <location filename="../ui/station_list.py" line="1075" />
         <source>{0} stations</source>
         <translation>{0} اسٹیشن</translation>
     </message>
 </context><context>
     <name>StationRowWidget</name>
     <message>
-        <location filename="../ui/station_list.py" line="282" />
+        <location filename="../ui/station_list.py" line="297" />
         <source>Delete station</source>
         <translation>اسٹیشن حذف کریں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="307" />
+        <location filename="../ui/station_list.py" line="322" />
         <source>Remove from history</source>
         <translation>تاریخچے سے ہٹائیں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="341" />
+        <location filename="../ui/station_list.py" line="356" />
         <source>{0} listened</source>
         <translation>{0} سنا گیا</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="412" />
+        <location filename="../ui/station_list.py" line="422" />
         <source>Favourite this station to add labels</source>
         <translation>لیبل شامل کرنے کے لیے اس اسٹیشن کو پسندیدہ بنائیں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="418" />
+        <location filename="../ui/station_list.py" line="428" />
         <source>No labels yet</source>
         <translation>ابھی کوئی لیبل نہیں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="425" />
+        <location filename="../ui/station_list.py" line="435" />
         <source>New label…</source>
         <translation>نیا لیبل…</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="440" />
-        <location filename="../ui/station_list.py" line="429" />
+        <location filename="../ui/station_list.py" line="450" />
+        <location filename="../ui/station_list.py" line="439" />
         <source>Reset time listened</source>
         <translation>سننے کا وقت ری سیٹ کریں</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="441" />
+        <location filename="../ui/station_list.py" line="451" />
         <source>Reset the listening time for “{0}”?</source>
         <translation>“{0}” کا سننے کا وقت ری سیٹ کریں؟</translation>
     </message>
     <message>
-        <location filename="../ui/station_list.py" line="447" />
+        <location filename="../ui/station_list.py" line="457" />
         <source>New label</source>
         <translation>نیا لیبل</translation>
     </message>
 </context><context>
     <name>SystemTrayIcon</name>
     <message>
-        <location filename="../tray/tray_icon.py" line="38" />
+        <location filename="../tray/tray_icon.py" line="40" />
         <source>Show / Hide</source>
         <translation>دکھائیں / چھپائیں</translation>
     </message>
     <message>
-        <location filename="../tray/tray_icon.py" line="51" />
-        <location filename="../tray/tray_icon.py" line="41" />
+        <location filename="../tray/tray_icon.py" line="62" />
+        <location filename="../tray/tray_icon.py" line="43" />
         <source>Play</source>
         <translation>چلائیں</translation>
     </message>
     <message>
-        <location filename="../tray/tray_icon.py" line="43" />
+        <location filename="../tray/tray_icon.py" line="45" />
         <source>Mute</source>
         <translation>آواز بند کریں</translation>
     </message>
     <message>
-        <location filename="../tray/tray_icon.py" line="47" />
+        <location filename="../tray/tray_icon.py" line="51" />
+        <source>Copy station</source>
+        <translation>اسٹیشن کاپی کریں</translation>
+    </message>
+    <message>
+        <location filename="../tray/tray_icon.py" line="53" />
+        <source>Copy song</source>
+        <translation>گانا کاپی کریں</translation>
+    </message>
+    <message>
+        <location filename="../tray/tray_icon.py" line="58" />
         <source>Quit</source>
         <translation>بند کریں</translation>
     </message>
     <message>
-        <location filename="../tray/tray_icon.py" line="51" />
+        <location filename="../tray/tray_icon.py" line="62" />
         <source>Stop</source>
         <translation>روکیں</translation>
     </message>
 </context><context>
     <name>_ImagePopup</name>
     <message>
-        <location filename="../ui/info_panel.py" line="91" />
+        <location filename="../ui/info_panel.py" line="92" />
         <source>Save image as…</source>
         <translation>تصویر بطور محفوظ کریں…</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="112" />
-        <location filename="../ui/info_panel.py" line="100" />
+        <location filename="../ui/info_panel.py" line="113" />
+        <location filename="../ui/info_panel.py" line="101" />
         <source>Save image</source>
         <translation>تصویر محفوظ کریں</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="101" />
+        <location filename="../ui/info_panel.py" line="102" />
         <source>PNG image (*.png);;JPEG image (*.jpg *.jpeg)</source>
         <translation>PNG تصویر ‏(*.png);;JPEG تصویر ‏(*.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../ui/info_panel.py" line="112" />
+        <location filename="../ui/info_panel.py" line="113" />
         <source>Could not save the image.</source>
         <translation>تصویر محفوظ نہیں ہو سکی۔</translation>
     </message>

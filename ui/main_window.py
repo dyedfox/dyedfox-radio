@@ -429,6 +429,20 @@ class MainWindow(QMainWindow):
     def set_tray(self, tray):
         self._tray = tray
 
+    def playing_station_name(self) -> str:
+        if not (self._backend.is_playing and self._current_station):
+            return ""
+        return self._current_station.get("name", "").strip()
+
+    def playing_song(self) -> str:
+        return self._last_title if self.playing_station_name() else ""
+
+    def show_copied(self, text: str):
+        """Confirm a copy made from the tray, where no tooltip can be shown:
+        the menu is drawn by the bar and closes on click."""
+        if not self._notifier.notify(strings.copied(), text, "", 2000) and self._tray:
+            self._tray.showMessage(strings.copied(), text, QSystemTrayIcon.MessageIcon.NoIcon, 2000)
+
     def set_mpris(self, mpris):
         self._mpris = mpris
 
@@ -654,11 +668,13 @@ class MainWindow(QMainWindow):
     def _on_metadata(self, title: str):
         self._now_playing.set_song(title)
         self._info_panel.set_now_playing(title)
+        changed = title != self._last_title
+        # Before the tray update: its Copy song action reads playing_song().
+        self._last_title = title
         if self._tray and self._current_station:
             self._tray.update_status(self._current_station.get("name", ""), title)
-        if title == self._last_title:
+        if not changed:
             return
-        self._last_title = title
         art_started = self._fetch_artwork(title)
         if self._settings["notifications"] and self._tray and self._current_station:
             station_name = self._current_station.get("name", "Dyedfox Radio")

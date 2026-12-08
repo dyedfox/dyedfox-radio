@@ -23,3 +23,7 @@ def unavailable(name: str) -> str:
 
 def label_name() -> str:
     return QCoreApplication.translate("Common", "Label name:")
+
+
+def copied() -> str:
+    return QCoreApplication.translate("Common", "Copied")

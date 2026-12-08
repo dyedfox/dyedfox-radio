@@ -2,13 +2,14 @@ import re
 from pathlib import Path
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QApplication,
-    QDialog, QMenu, QFileDialog, QMessageBox,
+    QDialog, QMenu, QFileDialog, QMessageBox, QToolTip,
 )
-from PyQt6.QtCore import Qt, QUrl, pyqtSignal
+from PyQt6.QtCore import Qt, QPoint, QRect, QUrl, pyqtSignal
 from PyQt6.QtGui import QIcon, QPalette, QPixmap, QDesktopServices
 
 from data.listening_stats import format_duration
-from ui import glyphs
+from ui import glyphs, strings
+from ui.clipboard import copy_text
 from ui.divider import Divider
 from ui.omarchy_theme import is_omarchy
 
@@ -180,7 +181,7 @@ class InfoPanel(QWidget):
         self._copy_name_btn = self._copy_button()
         self._copy_name_btn.setEnabled(False)
         self._copy_name_btn.setToolTip(self.tr("Copy station name"))
-        self._copy_name_btn.clicked.connect(lambda: QApplication.clipboard().setText(self._station_name))
+        self._copy_name_btn.clicked.connect(lambda: self._copy(self._copy_name_btn, self._station_name))
         btn_row.addWidget(self._copy_name_btn)
 
         self._art_toggle_btn = QPushButton()
@@ -244,7 +245,7 @@ class InfoPanel(QWidget):
         now_row.addWidget(self._now_playing, 1)
         self._copy_song_btn = self._copy_button()
         self._copy_song_btn.setToolTip(self.tr("Copy song info"))
-        self._copy_song_btn.clicked.connect(lambda: QApplication.clipboard().setText(self._now_playing_text))
+        self._copy_song_btn.clicked.connect(lambda: self._copy(self._copy_song_btn, self._now_playing_text))
         now_row.addWidget(self._copy_song_btn, 0, Qt.AlignmentFlag.AlignTop)
         self._now_playing_row = QWidget()
         self._now_playing_row.setLayout(now_row)
@@ -441,6 +442,14 @@ class InfoPanel(QWidget):
         else:
             self._fav_btn.setText("")
             self._fav_btn.setIcon(icon)
+
+    @staticmethod
+    def _copy(btn: QPushButton, text: str):
+        if not text:
+            return
+        copy_text(text)
+        # A copy gives no other sign it happened: confirm it right at the button.
+        QToolTip.showText(btn.mapToGlobal(QPoint(0, btn.height())), strings.copied(), btn, QRect(), 1500)
 
     @staticmethod
     def _copy_button() -> QPushButton:
