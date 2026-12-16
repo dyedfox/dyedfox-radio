@@ -179,6 +179,7 @@ class GStreamerBackend(QObject):
             if action == "play":
                 # Tear the old stream down, then point playbin at the new URL.
                 self._player.set_state(Gst.State.NULL)
+                self._unpin_default_output()
                 self._player.set_property("uri", url)
                 self._player.set_state(Gst.State.PLAYING)
             elif action == "resume":
@@ -286,6 +287,17 @@ class GStreamerBackend(QObject):
         with self._cmd_lock:
             self._pending_device = device_id
             self._cmd_event.set()
+
+    def _unpin_default_output(self):
+        # Worker thread only, with the pipeline in NULL. Once connected,
+        # pulsesink writes the sink it ended up on back into its 'device'
+        # property, so the next stream (a station switch, Stop then Play, a
+        # reconnect) would ask for that sink by name. PipeWire then pins it
+        # there (target.object) and it no longer follows the default output,
+        # e.g. to Bluetooth headphones that connect later. With "System
+        # default" selected, clear it so every stream follows the default.
+        if self._sink_factory == "pulsesink" and not self._output_device:
+            self._audio_sink.set_property("device", None)
 
     def _apply_device(self, device_id: str):
         # Worker thread only, with the pipeline in NULL.
